@@ -43,11 +43,10 @@
 // ============================================================================
 //  WI-FI / DASHBOARD SETTINGS  – change these
 // ============================================================================
-const char*    WIFI_SSID     = "REMOVED";              // hotspot name, exactly (note the space)
-const char*    WIFI_PASSWORD = "REMOVED";             // hotspot password
-const char*    SERVER_IP     = "REMOVED";            // laptop IP running server.js (ipconfig)
-const uint16_t SERVER_PORT   = 3000;
-const char*    DEVICE_KEY    = "REMOVED";   // must match DEVICE_KEY in server.js
+// Wi-Fi credentials, dashboard server address and device key live in
+// include/secrets.h (not committed). Copy include/secrets.example.h to
+// include/secrets.h and fill in your own values.
+#include "secrets.h"
 
 #ifndef ESP_ARDUINO_VERSION_MAJOR
 #define ESP_ARDUINO_VERSION_MAJOR 2
