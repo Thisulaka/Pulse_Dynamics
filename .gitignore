@@ -8,3 +8,8 @@ firmware/include/secrets.h
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Dashboard: private settings, installed packages and recorded readings
+dashboard/.env
+dashboard/node_modules/
+dashboard/data/

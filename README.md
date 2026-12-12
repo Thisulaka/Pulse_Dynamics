@@ -81,7 +81,7 @@ The PCB was designed in Altium Designer using mostly SMD components to keep the 
 
 ## Web Dashboard
 
-The dashboard shows live posture angles, heart rate, sensor mode and alert state, and records session statistics and daily posture patterns.
+The dashboard in [`dashboard/`](dashboard/) is a Node.js server with a browser front end. The device streams readings to it over Wi-Fi five times per second. It shows live posture angles, heart rate, sensor mode and alert state, sends commands back to the device (calibrate, limits, vibrator on/off, silence alarm), and saves every reading to daily CSV files with session statistics and hourly posture patterns. See the [dashboard README](dashboard/README.md) for setup.
 
 <p align="center">
   <img src="docs/images/04-dashboard/forward-crouch-alert.jpg" width="48%" alt="Dashboard showing a forward crouch alert">
@@ -111,11 +111,23 @@ The dashboard shows live posture angles, heart rate, sensor mode and alert state
 
 Libraries (`WebSockets` by Markus Sattler and SparkFun MAX3010x) are installed automatically on the first build.
 
+To run the dashboard:
+
+```bash
+cd dashboard
+cp .env.example .env    # set your username, password and device key
+npm install
+npm start               # then open http://localhost:3000
+```
+
+The `POSTURE_KEY` in `dashboard/.env` must match `DEVICE_KEY` in `firmware/include/secrets.h`.
+
 ## Repository Structure
 
 ```
 .
 ├── README.md
+├── dashboard/                      Node.js server and web dashboard
 ├── firmware/                       ESP32-C3 firmware (PlatformIO)
 │   ├── platformio.ini
 │   ├── include/secrets.example.h   Template for Wi-Fi and server settings

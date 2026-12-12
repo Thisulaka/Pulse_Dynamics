@@ -1,0 +1,14 @@
+{
+  "name": "posture-dashboard",
+  "version": "1.0.0",
+  "description": "Smart Posture Trainer dashboard: receives readings from the ESP32-C3, stores them, shows them live",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "simulate": "node simulate.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.17.0"
+  }
+}
