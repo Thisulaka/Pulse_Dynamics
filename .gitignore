@@ -13,3 +13,7 @@ Thumbs.db
 dashboard/.env
 dashboard/node_modules/
 dashboard/data/
+
+# Local leftovers and archives (old zips may contain real credentials)
+_to_delete/
+*.zip
